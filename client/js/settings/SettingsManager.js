@@ -23,6 +23,7 @@ export const DEFAULT_SETTINGS = Object.freeze({
     particlesEnabled: true,
     reducedMotion: false,
     cardHoverZoom: true,
+    clickEffectEnabled: true,
     customCursorEnabled: true
   }),
   gameplay: Object.freeze({
