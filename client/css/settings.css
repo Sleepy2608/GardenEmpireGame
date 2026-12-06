@@ -244,10 +244,8 @@
 }
 
 .settings-section-title {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
+  font-weight: 600;
   color: #34d399;
   margin-bottom: 0.85rem;
   display: flex;
@@ -547,12 +545,10 @@
 }
 
 .shortcuts-title {
-  font-size: 0.82rem;
-  font-weight: 700;
+  font-size: 0.85rem;
+  font-weight: 600;
   color: #34d399;
   margin-bottom: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
 .shortcuts-grid {
