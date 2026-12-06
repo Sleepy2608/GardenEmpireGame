@@ -55,7 +55,7 @@ export class RulesUI {
           <!-- PANEL 1: TỔNG QUAN & MỤC TIÊU -->
           <div class="codex-panel active" id="${prefixId}-panel-overview" role="tabpanel" aria-labelledby="${prefixId}-tab-btn-overview">
             <p class="codex-lead">
-              <strong>Garden Empire</strong> đưa bạn vào vai các nghệ nhân thực vật học tài hoa, cạnh tranh kiến tạo khu vườn thượng uyển tráng lệ nhất vương quốc. Trò chơi lấy cảm hứng từ kiệt tác chiến thuật Splendor, kết hợp chủ đề nuôi dưỡng sinh thái và tối ưu hóa tài nguyên thời gian thực.
+              <strong>Garden Empire</strong> đưa bạn vào vai các nghệ nhân thực vật học tài hoa, cạnh tranh kiến tạo khu vườn thượng uyển tráng lệ nhất vương quốc với lối chơi chiến thuật nuôi dưỡng sinh thái và tối ưu hóa tài nguyên thời gian thực.
             </p>
 
             <div class="overview-grid">
@@ -82,10 +82,6 @@ export class RulesUI {
                 <div class="stat-label">Bàn Cờ Tabletop 3D</div>
                 <p class="stat-desc">Không gian chiếu cờ 3D sống động ở trung tâm, các đối thủ ngồi bao quanh bàn cờ và co giãn tự động theo kích thước màn hình.</p>
               </div>
-            </div>
-
-            <div class="rules-audio-credits" style="margin-top: 1.5rem; padding: 12px 16px; background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.25); border-radius: 8px; font-size: 0.82rem; color: #a7f3d0;">
-              <strong>🎵 Âm Nhạc &amp; Tác Quyền:</strong> Các bản nhạc nền thời kỳ Phục Hưng trong game (<em>Suonatore di Liuto, Angevin B, Willow and the Light, Master of the Feast, The Curtain Rises</em>) được sáng tác bởi <strong>Kevin MacLeod</strong> (<a href="https://incompetech.com" target="_blank" rel="noopener" style="color: #6ee7b7; text-decoration: underline;">incompetech.com</a>), cấp phép theo chuẩn quốc tế <a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color: #6ee7b7; text-decoration: underline;">CC-BY 4.0</a>.
             </div>
           </div>
 
