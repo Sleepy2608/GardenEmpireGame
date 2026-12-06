@@ -85,18 +85,23 @@
         <span class="dashboard-brand-emblem anim-float">🌿</span>
         <div>
           <h1 class="dashboard-brand-title">GARDEN EMPIRE</h1>
-          <p class="dashboard-brand-sub">Chiến thuật xây dựng vườn sinh thái thượng uyển</p>
+          <p class="dashboard-brand-sub" data-i18n="index.subtitle">Chiến thuật xây dựng vườn sinh thái thượng uyển</p>
         </div>
       </div>
       <div class="dashboard-actions-right">
+        <div class="lang-pill-group" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-pill-btn active" id="btn-lang-vi" data-lang-option="vi" aria-pressed="true">VI</button>
+          <span class="lang-pill-divider" aria-hidden="true">|</span>
+          <button type="button" class="lang-pill-btn" id="btn-lang-en" data-lang-option="en" aria-pressed="false">EN</button>
+        </div>
         <a href="welcome.html" class="btn-nature-secondary btn-sm" title="Quay lại Trang Giới Thiệu / Welcome Dashboard">
-          <span>🌿</span> <span>Trang Giới Thiệu</span>
+          <span>🌿</span> <span data-i18n="index.backToWelcome">Trang Giới Thiệu</span>
         </a>
         <button type="button" id="btn-open-rules" class="btn-nature-secondary btn-sm" title="Mở luật chơi toàn màn hình">
-          <span>📖</span> <span>Luật Chơi</span>
+          <span>📖</span> <span data-i18n="common.rules">Luật Chơi</span>
         </button>
         <button type="button" id="btn-open-settings" class="btn-nature-secondary btn-sm" title="Cài đặt hệ thống (O)">
-          <span>⚙️</span> <span>Cài Đặt</span>
+          <span>⚙️</span> <span data-i18n="common.settings">Cài Đặt</span>
         </button>
       </div>
     </header>
@@ -109,14 +114,14 @@
         <div class="guest-card glass-panel">
           <div class="brand-hero">
             <div class="brand-emblem">🌱</div>
-            <h2 class="brand-title">VÀO VƯỜN ĐẤU</h2>
-            <p class="brand-subtitle">Chọn linh vật vườn và đặt biệt danh nghệ nhân</p>
+            <h2 class="brand-title" data-i18n="index.enterGarden">VÀO VƯỜN ĐẤU</h2>
+            <p class="brand-subtitle" data-i18n="index.enterGardenSub">Chọn linh vật vườn và đặt biệt danh nghệ nhân</p>
           </div>
           
           <form id="guest-form">
             <!-- Avatar Selection -->
             <div class="form-group avatar-picker-group">
-              <label class="form-label"><b>Chọn Linh Vật Vườn:</b></label>
+              <label class="form-label"><b data-i18n="index.chooseAvatar">Chọn Linh Vật Vườn:</b></label>
               <div class="avatar-selection-row" id="avatar-selection-row">
                 <button type="button" class="avatar-option selected" data-avatar="🌱">🌱</button>
                 <button type="button" class="avatar-option" data-avatar="🌺">🌺</button>
@@ -128,13 +133,14 @@
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="guest-name"><b>Tên người chơi:</b></label>
+              <label class="form-label" for="guest-name"><b data-i18n="index.playerNameLabel">Tên người chơi:</b></label>
               <div class="input-glow-wrapper">
                 <input 
                   type="text" 
                   id="guest-name" 
                   class="form-input" 
                   placeholder="Nhập biệt danh của bạn..." 
+                  data-i18n-placeholder="index.playerNamePlaceholder"
                   maxlength="20"
                   required 
                   autocomplete="off"
@@ -143,7 +149,7 @@
             </div>
 
             <button type="submit" id="btn-enter-lobby" class="btn-nature-primary btn-block">
-              <span>Vào Sảnh Chờ</span>
+              <span data-i18n="index.enterLobbyBtn">Vào Sảnh Chờ</span>
             </button>
           </form>
         </div>

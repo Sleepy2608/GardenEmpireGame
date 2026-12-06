@@ -51,6 +51,11 @@
         <span class="wr-logo-text">Garden Empire</span>
       </div>
       <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div class="lang-pill-group" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-pill-btn active" id="btn-lang-vi" data-lang-option="vi" aria-pressed="true">VI</button>
+          <span class="lang-pill-divider" aria-hidden="true">|</span>
+          <button type="button" class="lang-pill-btn" id="btn-lang-en" data-lang-option="en" aria-pressed="false">EN</button>
+        </div>
         <button type="button" id="btn-toggle-sound" class="btn-nature-secondary btn-sm" title="Bật/Tắt âm thanh" aria-label="Bật/Tắt âm thanh" style="background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 8px; padding: 6px 10px; cursor: pointer; color: white;">
           <span id="sound-icon">🔊</span>
         </button>
@@ -111,13 +116,13 @@
         </div>
         <div class="turn-pill-group" id="turn-pill-group">
           <button type="button" class="turn-pill-btn active" data-duration="60" id="pill-duration-60">
-            <span>⏱️</span> 1 Phút
+            <span>⏱️</span> <span data-i18n="waitingRoom.duration1m">1 Phút</span>
           </button>
           <button type="button" class="turn-pill-btn" data-duration="120" id="pill-duration-120">
-            <span>🧠</span> 2 Phút
+            <span>🧠</span> <span data-i18n="waitingRoom.duration2m">2 Phút</span>
           </button>
           <button type="button" class="turn-pill-btn" data-duration="300" id="pill-duration-300">
-            <span>☕</span> 5 Phút
+            <span>☕</span> <span data-i18n="waitingRoom.duration5m">5 Phút</span>
           </button>
         </div>
       </section>
@@ -143,7 +148,7 @@
         </div>
 
         <!-- Leave Room -->
-        <button id="btn-leave-room" class="btn-leave">
+        <button id="btn-leave-room" class="btn-leave" data-i18n="waitingRoom.leaveRoomBtn">
           🚪 Rời Phòng
         </button>
       </section>

@@ -41,25 +41,31 @@
     <header class="lobby-header glass-panel">
       <div class="lobby-nav-left">
         <button id="btn-home" class="btn-nature-secondary btn-sm btn-nav-back" title="Quay về trang chủ">
-          <span>←</span> <span>Trang Chủ</span>
+          <span>←</span> <span data-i18n="lobby.homeBtn">Trang Chủ</span>
         </button>
         <div class="lobby-brand">
           <span class="logo-leaf">🌿</span>
-          <h2>GARDEN EMPIRE: SẢNH CHỜ</h2>
+          <h2 data-i18n="lobby.headerTitle">GARDEN EMPIRE: SẢNH CHỜ</h2>
         </div>
       </div>
 
       <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div class="lang-pill-group" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-pill-btn active" id="btn-lang-vi" data-lang-option="vi" aria-pressed="true">VI</button>
+          <span class="lang-pill-divider" aria-hidden="true">|</span>
+          <button type="button" class="lang-pill-btn" id="btn-lang-en" data-lang-option="en" aria-pressed="false">EN</button>
+        </div>
+
         <button type="button" id="btn-toggle-sound" class="btn-nature-secondary btn-sm" title="Bật/Tắt âm thanh" aria-label="Bật/Tắt âm thanh">
           <span id="sound-icon">🔊</span>
         </button>
 
         <button type="button" id="btn-open-settings" class="btn-nature-secondary btn-sm" title="Cài đặt hệ thống (O)" aria-label="Cài đặt hệ thống">
-          <span>⚙️</span> <span>Cài Đặt</span>
+          <span>⚙️</span> <span data-i18n="common.settings">Cài Đặt</span>
         </button>
 
         <button type="button" id="btn-open-rules" class="btn-nature-gold btn-sm" title="Xem luật chơi chi tiết">
-          <span>📖</span> <span>Luật Chơi</span>
+          <span>📖</span> <span data-i18n="common.rules">Luật Chơi</span>
         </button>
 
         <div class="lobby-user-profile">
@@ -80,11 +86,11 @@
       <section class="room-list-panel glass-panel">
         <div class="panel-header-row">
           <div class="panel-title-wrap">
-            <h3>🏡 Danh Sách Phòng Chờ</h3>
+            <h3 data-i18n="lobby.roomListTitle">🏡 Danh Sách Phòng Chờ</h3>
             <span class="badge-count" id="active-rooms-count">0</span>
           </div>
           <button id="btn-refresh-rooms" class="btn-nature-secondary btn-sm">
-            <span>⟳</span> <span>Làm Mới</span>
+            <span>⟳</span> <span data-i18n="lobby.refreshBtn">Làm Mới</span>
           </button>
         </div>
 
@@ -98,25 +104,25 @@
         <!-- 1. Create Room Card -->
         <div class="action-card glass-panel">
           <div class="action-card-header">
-            <h3>🌳 Tạo Phòng Mới</h3>
+            <h3 data-i18n="lobby.createRoomTitle">🌳 Tạo Phòng Mới</h3>
           </div>
           <form id="create-room-form">
             <div class="form-group">
-              <label class="form-label" for="room-name">Tên phòng:</label>
-              <input type="text" id="room-name" class="form-input" placeholder="Nhập tên phòng..." required maxlength="25" />
+              <label class="form-label" for="room-name" data-i18n="lobby.roomNameLabel">Tên phòng:</label>
+              <input type="text" id="room-name" class="form-input" placeholder="Nhập tên phòng..." data-i18n-placeholder="lobby.roomNamePlaceholder" required maxlength="25" />
             </div>
             
             <div class="form-group">
-              <label class="form-label" for="max-players">Số lượng người chơi:</label>
+              <label class="form-label" for="max-players" data-i18n="lobby.maxPlayersLabel">Số lượng người chơi:</label>
               <select id="max-players" class="form-input form-select">
-                <option value="2">2 người chơi</option>
-                <option value="3">3 người chơi</option>
-                <option value="4" selected>4 người chơi</option>  
+                <option value="2" data-i18n="lobby.players2">2 người chơi</option>
+                <option value="3" data-i18n="lobby.players3">3 người chơi</option>
+                <option value="4" selected data-i18n="lobby.players4">4 người chơi</option>  
               </select>
             </div>
 
             <button type="submit" id="btn-create-room" class="btn-nature-primary btn-block">
-              <span>Tạo Phòng & Bắt Đầu</span>
+              <span data-i18n="lobby.createRoomBtn">Tạo Phòng & Bắt Đầu</span>
             </button>
           </form>
         </div>

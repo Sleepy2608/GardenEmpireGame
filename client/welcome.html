@@ -52,13 +52,18 @@
       </a>
 
       <ul class="welcome-nav-links">
-        <li><a href="#lore" class="nav-link-item">Thung Lũng Flora</a></li>
-        <li><a href="#essences" class="nav-link-item">Hệ Sinh Thái</a></li>
-        <li><a href="#strategy" class="nav-link-item">Quy Tắc</a></li>
+        <li><a href="#lore" class="nav-link-item" data-i18n="welcome.navLore">Thung Lũng Flora</a></li>
+        <li><a href="#essences" class="nav-link-item" data-i18n="welcome.navEssences">Hệ Sinh Thái</a></li>
+        <li><a href="#strategy" class="nav-link-item" data-i18n="welcome.navStrategy">Quy Tắc</a></li>
       </ul>
 
-      <!-- Sound Toggle, Settings & CTA to Index -->
+      <!-- Sound Toggle, Language, Settings & CTA to Index -->
       <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <div class="lang-pill-group" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-pill-btn active" id="btn-lang-vi" data-lang-option="vi" aria-pressed="true">VI</button>
+          <span class="lang-pill-divider" aria-hidden="true">|</span>
+          <button type="button" class="lang-pill-btn" id="btn-lang-en" data-lang-option="en" aria-pressed="false">EN</button>
+        </div>
         <button type="button" id="btn-toggle-sound" class="welcome-btn-sound" title="Bật/Tắt âm thanh" aria-label="Bật/Tắt âm thanh">
           <span id="sound-icon">🔊</span>
         </button>
@@ -66,7 +71,7 @@
           <span>⚙️</span>
         </button>
         <a href="index.html" class="nav-cta-btn" id="nav-btn-play">
-          <span>Bắt Đầu Chơi</span>
+          <span data-i18n="welcome.playNow">Bắt Đầu Chơi</span>
           <span>→</span>
         </a>
       </div>
@@ -79,16 +84,16 @@
     <section class="welcome-hero-section" id="hero">
       <div class="hero-pill-tag">
         <span class="hero-pill-dot"></span>
-        <span>Kỷ Nguyên Phục Hưng Thực Vật Học · v1.8.0</span>
+        <span data-i18n="welcome.heroBadge">Kỷ Nguyên Phục Hưng Thực Vật Học · v1.8.0</span>
       </div>
 
       <!-- H1 Iron Rule: Wide container, strictly 2 balanced lines without orphan words -->
       <h1 class="hero-headline-wide">
-        <span class="headline-line">Khởi Tạo Kỳ Quan Sinh Thái</span>
-        <span class="hero-headline-accent headline-line">Trong Từng Lượt Đấu Trí</span>
+        <span class="headline-line" data-i18n="welcome.heroLine1">Khởi Tạo Kỳ Quan Sinh Thái</span>
+        <span class="hero-headline-accent headline-line" data-i18n="welcome.heroLine2">Trong Từng Lượt Đấu Trí</span>
       </h1>
 
-      <p class="hero-subhead">
+      <p class="hero-subhead" data-i18n="welcome.heroSubhead">
         Hóa thân thành Bậc Thầy Làm Vườn tại thánh địa Flora Valley. Thu thập 6 dòng tinh hoa nguyên tố, 
         nghiên cứu 90 loài kỳ hoa dị thảo và thu hút sự công nhận từ 10 Vị Khách Hoàng Gia để đoạt lấy vương miện đế chế.
       </p>

@@ -8,6 +8,7 @@ import { settingsManager } from '../settings/SettingsManager.js';
 import { SoundFX } from './SoundFX.js';
 import { ClickEffect } from './ClickEffect.js';
 import { AvatarCursor } from './AvatarCursor.js';
+import { i18n } from '../i18n/I18nManager.js';
 
 export class SettingsUI {
   /**
@@ -24,8 +25,8 @@ export class SettingsUI {
           <div class="settings-title-wrap">
             <div class="settings-emblem" aria-hidden="true">⚙️</div>
             <div>
-              <h2 class="settings-heading">CÀI ĐẶT HỆ THỐNG</h2>
-              <p class="settings-subheading">Tùy biến âm thanh, đồ họa và hỗ trợ trải nghiệm</p>
+              <h2 class="settings-heading" data-i18n="settings.modalTitle">CÀI ĐẶT HỆ THỐNG</h2>
+              <p class="settings-subheading" data-i18n="settings.modalSubtitle">Tùy biến âm thanh, đồ họa và hỗ trợ trải nghiệm</p>
             </div>
           </div>
           <button type="button" class="settings-close-btn" id="${prefixId}-btn-close" aria-label="Đóng cài đặt" title="Đóng (Esc)">✕</button>
@@ -34,16 +35,16 @@ export class SettingsUI {
         <!-- Tabs Navigation -->
         <nav class="settings-tabs-bar" role="tablist" aria-label="Danh mục cài đặt">
           <button type="button" class="settings-tab-btn active" role="tab" id="${prefixId}-tab-btn-audio" aria-selected="true" aria-controls="${prefixId}-panel-audio" data-tab="audio">
-            <span class="tab-icon">🔊</span> <span>Âm Thanh</span>
+            <span class="tab-icon">🔊</span> <span data-i18n="settings.tabAudio">Âm Thanh</span>
           </button>
           <button type="button" class="settings-tab-btn" role="tab" id="${prefixId}-tab-btn-display" aria-selected="false" aria-controls="${prefixId}-panel-display" data-tab="display">
-            <span class="tab-icon">🎨</span> <span>Hiển Thị</span>
+            <span class="tab-icon">🎨</span> <span data-i18n="settings.tabDisplay">Hiển Thị</span>
           </button>
           <button type="button" class="settings-tab-btn" role="tab" id="${prefixId}-tab-btn-gameplay" aria-selected="false" aria-controls="${prefixId}-panel-gameplay" data-tab="gameplay">
-            <span class="tab-icon">🎮</span> <span>Bàn Đấu</span>
+            <span class="tab-icon">🎮</span> <span data-i18n="settings.tabGameplay">Bàn Đấu</span>
           </button>
           <button type="button" class="settings-tab-btn" role="tab" id="${prefixId}-tab-btn-system" aria-selected="false" aria-controls="${prefixId}-panel-system" data-tab="system">
-            <span class="tab-icon">ℹ️</span> <span>Hệ Thống</span>
+            <span class="tab-icon">ℹ️</span> <span data-i18n="settings.tabSystem">Hệ Thống</span>
           </button>
         </nav>
 
@@ -51,13 +52,13 @@ export class SettingsUI {
         <div class="settings-content-body">
           <!-- TAB 1: AUDIO -->
           <div class="settings-panel active" id="${prefixId}-panel-audio" role="tabpanel" aria-labelledby="${prefixId}-tab-btn-audio">
-            <div class="settings-section-title">ĐIỀU KHIỂN ÂM LƯỢNG</div>
+            <div class="settings-section-title" data-i18n="settings.sectionAudio">ĐIỀU KHIỂN ÂM LƯỢNG</div>
 
             <!-- Master Volume -->
             <div class="setting-row">
               <div class="setting-info">
-                <label class="setting-label" for="${prefixId}-slider-master">Âm Lượng Tổng (Master)</label>
-                <div class="setting-desc">Điều chỉnh mức âm lượng chung cho toàn bộ trò chơi</div>
+                <label class="setting-label" for="${prefixId}-slider-master" data-i18n="settings.masterLabel">Âm Lượng Tổng (Master)</label>
+                <div class="setting-desc" data-i18n="settings.masterDesc">Điều chỉnh mức âm lượng chung cho toàn bộ trò chơi</div>
               </div>
               <div class="setting-control">
                 <div class="setting-slider-group">
@@ -238,16 +239,31 @@ export class SettingsUI {
 
           <!-- TAB 4: SYSTEM & INFO -->
           <div class="settings-panel" id="${prefixId}-panel-system" role="tabpanel" aria-labelledby="${prefixId}-tab-btn-system">
-            <div class="settings-section-title">THÔNG TIN HỆ THỐNG &amp; ĐIỀU KHIỂN</div>
+            <div class="settings-section-title" data-i18n="settings.sectionSystem">THÔNG TIN HỆ THỐNG &amp; ĐIỀU KHIỂN</div>
+
+            <!-- Language Switcher (VI | EN) -->
+            <div class="setting-row">
+              <div class="setting-info">
+                <span class="setting-label" data-i18n="common.languageLabel">Ngôn Ngữ (Language)</span>
+                <div class="setting-desc" data-i18n="common.languageDesc">Chuyển đổi ngôn ngữ hiển thị giữa Tiếng Việt và Tiếng Anh</div>
+              </div>
+              <div class="setting-control">
+                <div class="lang-pill-group" role="group" aria-label="Language switcher">
+                  <button type="button" class="lang-pill-btn active" id="${prefixId}-lang-vi" data-lang-option="vi" aria-pressed="true">VI</button>
+                  <span class="lang-pill-divider" aria-hidden="true">|</span>
+                  <button type="button" class="lang-pill-btn" id="${prefixId}-lang-en" data-lang-option="en" aria-pressed="false">EN</button>
+                </div>
+              </div>
+            </div>
 
             <!-- Fullscreen Toggle -->
             <div class="setting-row">
               <div class="setting-info">
-                <span class="setting-label">Toàn Màn Hình (Fullscreen F11)</span>
-                <div class="setting-desc">Mở rộng không gian bàn cờ chiếm trọn màn hình</div>
+                <span class="setting-label" data-i18n="settings.fullscreenLabel">Toàn Màn Hình (Fullscreen F11)</span>
+                <div class="setting-desc" data-i18n="settings.fullscreenDesc">Mở rộng không gian bàn cờ chiếm trọn màn hình</div>
               </div>
               <div class="setting-control">
-                <button type="button" class="btn-fullscreen-toggle" id="${prefixId}-btn-fullscreen">⛶ Bật Toàn Màn Hình</button>
+                <button type="button" class="btn-fullscreen-toggle" id="${prefixId}-btn-fullscreen" data-i18n="settings.fullscreenBtn">⛶ Bật Toàn Màn Hình</button>
               </div>
             </div>
 
@@ -277,10 +293,10 @@ export class SettingsUI {
 
         <!-- Footer Actions -->
         <footer class="settings-footer">
-          <button type="button" class="btn-reset-defaults" id="${prefixId}-btn-reset-defaults" title="Khôi phục toàn bộ cài đặt về ban đầu">
+          <button type="button" class="btn-reset-defaults" id="${prefixId}-btn-reset-defaults" title="Khôi phục toàn bộ cài đặt về ban đầu" data-i18n="settings.resetDefaults">
             ↺ Khôi Phục Mặc Định
           </button>
-          <button type="button" class="btn-settings-done" id="${prefixId}-btn-done">
+          <button type="button" class="btn-settings-done" id="${prefixId}-btn-done" data-i18n="settings.done">
             Xong
           </button>
         </footer>
@@ -623,6 +639,12 @@ export class SettingsUI {
 
       // Kích hoạt con trỏ linh vật theo avatar đã chọn
       AvatarCursor.init();
+
+      // Kích hoạt đa ngôn ngữ VI | EN trên modal và toàn trang
+      i18n.init();
+      i18n.bindControls(modalOverlay);
+      i18n.applyTranslations(modalOverlay);
+      i18n.addListener(() => i18n.applyTranslations(modalOverlay));
 
       // Đồng bộ biểu tượng âm thanh trên navbar nếu có
       const updateNavbarSoundIcon = () => {
