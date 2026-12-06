@@ -6,6 +6,15 @@ Tài liệu này ghi nhận tổng hợp các tính năng mới, cải tiến tr
 
 ---
 
+## 🚀 [v1.8.0] - 2026-12-07
+### 🎨 Tinh Chỉnh Giao Diện, Chuyển Tab Mượt Mà & Tài Liệu Bảng Màu
+- **Tài liệu bảng màu chủ đề:** Bổ sung [`.doc/color_theme.md`](../color_theme.md) ghi chú đồng bộ toàn bộ hệ thống màu Deep Forest Botanical & Renaissance Gold.
+- **Chuyển tab Cẩm nang mượt mà:** Bổ sung thanh trượt định hướng và hiệu ứng trượt nội dung theo chiều chuyển tab trong Cẩm nang Luật Chơi 5 tab.
+- **Cố định kích thước hộp thoại Cài Đặt:** Giữ nguyên chiều rộng và chiều cao khung Cài Đặt khi chuyển qua lại giữa các tab.
+- **Tinh gọn giao diện & khoảng cách:** Tăng khoảng cách chọn Linh Vật Vườn, đưa thông tin nguồn cảm hứng và tác quyền âm nhạc về `README.md`, loại bỏ gradient text và hiệu ứng lặp dư thừa.
+
+---
+
 ## 🚀 [v1.7.0] - 2026-11-17
 ### 🤖 Trợ Lý Bot Thông Minh, Tự Động Tiếp Quản & Bảng Cài Đặt Toàn Cục
 - **Trợ lý Bot Heuristic thông minh:** Tự động tính toán nước đi tối ưu (mua thẻ cây, đặt chỗ giữ bài, thu thập năng lượng), hỗ trợ người chơi luyện tập và cho phép tổ chức giải đấu 4 Bot tự động siêu tốc.
