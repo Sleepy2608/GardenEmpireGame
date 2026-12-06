@@ -228,7 +228,7 @@ export class SettingsUI {
                 <div class="setting-desc">Garden Empire Engine Spring Boot 3 &amp; WebSocket Native</div>
               </div>
               <div class="setting-control">
-                <span class="settings-version-badge">v1.7.0</span>
+                <span class="settings-version-badge">v1.8.0</span>
               </div>
             </div>
 

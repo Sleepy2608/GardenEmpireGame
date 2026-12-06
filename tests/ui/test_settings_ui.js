@@ -5,7 +5,7 @@
  * - Controls: 3 Sliders (Master, BGM, SFX), 3 Mute buttons, Test Sound button
  * - 3 Toggle switches đồ họa (Particles, Reduced Motion, Card Zoom)
  * - 4 Toggle switches gameplay & trợ năng (Turn Alert, Chat Sound, Colorblind, Bot Hint)
- * - Hệ thống: Fullscreen, Version v1.7.0, Keyboard shortcuts
+ * - Hệ thống: Fullscreen, Version v1.8.0, Keyboard shortcuts
  * - Cơ chế chuyển Tab (Click & Keyboard Arrow navigation)
  * - Đồng bộ 2 chiều với SettingsManager
  * - Modal toàn màn hình (Mở, đóng, backdrop, Esc/O shortcuts)
@@ -104,11 +104,11 @@ describe('⚙️ TEST SUITE: SETTINGS MODAL & PREFERENCES UI (4 TABS & CONTROLS)
     assert.ok(template.includes('test-settings-toggle-bot-hint'), 'Có toggle Bot Strategy Hints');
   });
 
-  it('1.5. Tab 4 (System): Toàn màn hình, version v1.7.0 và phím tắt', () => {
+  it('1.5. Tab 4 (System): Toàn màn hình, version v1.8.0 và phím tắt', () => {
     const template = SettingsUI.getModalTemplate({ prefixId: 'test-settings' });
 
     assert.ok(template.includes('test-settings-btn-fullscreen'), 'Có nút Fullscreen');
-    assert.ok(template.includes('v1.7.0'), 'Có huy hiệu version v1.7.0');
+    assert.ok(template.includes('v1.8.0'), 'Có huy hiệu version v1.8.0');
     assert.ok(!template.includes('settings-credits-card'), 'Không hiển thị thẻ tác quyền âm nhạc trong UI');
     assert.ok(template.includes('Phím Tắt') || template.includes('shortcuts-card'), 'Có bảng thông tin phím tắt');
   });
