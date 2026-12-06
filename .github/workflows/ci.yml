@@ -5,11 +5,16 @@ on:
     branches:
       - main
       - test
+      - docs
       - 'feat/**'
       - 'fix/**'
+      - 'refactor/**'
+      - 'style/**'
+      - 'chore/**'
   pull_request:
     branches:
       - main
+      - test
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -17,10 +22,10 @@ concurrency:
 
 jobs:
   # =========================================================================
-  # 1. FRONTEND UI & DOM TEST SUITE
+  # 1. FRONTEND SYNTAX, ANTI-SLOP & TEST SUITE
   # =========================================================================
   frontend-tests:
-    name: 🌿 Frontend Tests (Node.js)
+    name: 🌿 Frontend Checks & Tests (Node.js)
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -32,6 +37,53 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      - name: Rule 9.G Check (Zero Em-Dash / En-Dash in Enforced UI Files)
+        run: |
+          node -e '
+            const fs = require("fs");
+            const files = [
+              "client/css/rules.css",
+              "client/css/settings.css",
+              "client/js/ui/SettingsUI.js",
+              "client/js/ui/ClickEffect.js",
+              "client/js/ui/AvatarCursor.js",
+              "client/js/i18n/I18nManager.js",
+              "client/js/i18n/locales/vi.js",
+              "client/js/i18n/locales/en.js"
+            ].filter(f => fs.existsSync(f));
+            const bad = files.filter(f => {
+              const s = fs.readFileSync(f, "utf8");
+              return s.includes("\u2014") || s.includes("\u2013");
+            });
+            if (bad.length > 0) {
+              console.error("Rule 9.G violation (em-dash/en-dash) in:", bad);
+              process.exit(1);
+            }
+            console.log("Rule 9.G verified:", files.length, "files clean.");
+          '
+
+      - name: JS Syntax Verification
+        run: |
+          node -e '
+            const { execFileSync } = require("child_process");
+            const fs = require("fs");
+            const path = require("path");
+            function walk(dir) {
+              let out = [];
+              for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, entry.name);
+                if (entry.isDirectory()) out = out.concat(walk(full));
+                else if (entry.name.endsWith(".js")) out.push(full);
+              }
+              return out;
+            }
+            const jsFiles = [...walk("client/js"), ...walk("tests")];
+            for (const file of jsFiles) {
+              execFileSync(process.execPath, ["--check", file], { stdio: "inherit" });
+            }
+            console.log("Syntax OK:", jsFiles.length, "JS files verified.");
+          '
 
       - name: Run All Frontend Unit & DOM Tests
         run: node tests/run_all_tests.js
@@ -59,3 +111,27 @@ jobs:
         working-directory: server
         run: mvn clean test --no-transfer-progress
 
+      - name: Upload Surefire Reports on Failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: server/target/surefire-reports/
+          retention-days: 7
+
+  # =========================================================================
+  # 3. DOCKER CONTAINER BUILD CHECK (PRODUCTION PARITY)
+  # =========================================================================
+  docker-build:
+    name: 🐳 Server Docker Build Check
+    runs-on: ubuntu-latest
+    needs: backend-tests
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Build Server Docker Image (No Push)
+        run: docker build -t garden-empire-server:ci ./server
