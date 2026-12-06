@@ -34,6 +34,7 @@ Thumbs.db
 graphify-out/
 .graphify/
 .agents/
+AGENTS.md
 
 # Temporary scratch, test scripts and test subjects
 .scratch/

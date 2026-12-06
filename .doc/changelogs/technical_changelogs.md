@@ -6,6 +6,19 @@ Tài liệu này lưu trữ toàn bộ các ghi chép kỹ thuật chuyên sâu 
 
 ---
 
+## 🚀 [v1.8.0] - 2026-12-07
+### 🎨 Đồng Bộ Phiên Bản, Tài Liệu Thiết Kế & Tinh Chỉnh Giao Diện
+- **Tài liệu hóa hệ thống màu sắc (`.doc/color_theme.md`):**
+  - Tổng hợp toàn bộ CSS tokens từ `client/css/common.css` và `client/css/welcome.css` (nền Deep Forest, kính mờ, viền, typography, 6 dòng tinh hoa năng lượng, 3 cấp thẻ cây và màu trạng thái).
+- **Đồng bộ hóa số hiệu phiên bản lên `v1.8.0`:**
+  - Cập nhật đồng bộ badge phiên bản tại `client/welcome.html`, `client/index.html`, `client/lobby.html`, `client/waiting-room.html`, `client/js/ui/SettingsUI.js`, `README.md`, `server/pom.xml` (`1.8.0-SNAPSHOT`), và bộ kiểm thử `tests/ui/test_settings_ui.js`.
+- **Tổng hợp các cải tiến giao diện & tương tác được triển khai cùng chu kỳ phát hành:**
+  - Tinh giản văn bản tác quyền khỏi footer/modal giao diện về `README.md` (`chore/clean-ui-credits`).
+  - Nâng cấp khoảng cách chọn Linh Vật Vườn (`client/css/index.css`) và thêm thanh trượt + chuyển động theo hướng cho `RulesUI` (`client/js/ui/RulesUI.js`, `client/css/rules.css`).
+  - Khóa kích thước modal Cài Đặt (`client/css/settings.css`), tinh gọn CSS theo chuẩn sạch (`refactor/unslop-ui`), và hoàn thiện hiệu ứng click gợn sóng lá cây / con trỏ chuột theo linh vật trên các nhánh tính năng.
+
+---
+
 ## 🚀 [v1.7.0] - 2026-11-17
 ### 🤖 Động Cơ Trợ Lý Bot Thông Minh, Tự Động Tiếp Quản & Đấu Trường 4 Bot (Smart AFK Bot, Autonomous Takeover & Tournament Engine)
 - **Kiến Trúc Động Cơ Bot Heuristic Độc Lập 4 Cấp Độ (`SmartAfkBotEngine.java`):**
