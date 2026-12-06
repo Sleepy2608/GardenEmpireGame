@@ -186,11 +186,16 @@
   color: var(--text-primary);
 }
 
+.avatar-picker-group .form-label {
+  margin-bottom: 0.85rem;
+}
+
 .avatar-selection-row {
   display: flex;
   justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: 0.35rem;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+  padding: 0.35rem 0.2rem 0.2rem;
 }
 
 .avatar-option {
