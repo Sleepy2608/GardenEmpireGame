@@ -793,4 +793,109 @@
   border-color: #fbbf24 !important;
 }
 
+/* =============================================================================
+   13. BOTANICAL CLICK RIPPLE & LEAF BURST EFFECT
+   ============================================================================= */
+
+.ge-click-fx-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999;
+  overflow: hidden;
+}
+
+[data-click-effect="false"] .ge-click-fx-layer,
+[data-reduced-motion="true"] .ge-click-fx-layer {
+  display: none !important;
+}
+
+.ge-click-burst {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.ge-click-ripple {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: 2px solid rgba(52, 211, 153, 0.85);
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.28) 0%, rgba(52, 211, 153, 0.12) 48%, rgba(16, 185, 129, 0) 75%);
+  box-shadow: 0 0 18px rgba(52, 211, 153, 0.4);
+  transform: translate(-50%, -50%) scale(0.15);
+  animation: geClickRippleWave 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.ge-click-ripple-inner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(110, 231, 183, 0.8);
+  background: radial-gradient(circle, rgba(110, 231, 183, 0.32) 0%, rgba(16, 185, 129, 0) 72%);
+  transform: translate(-50%, -50%) scale(0.12);
+  animation: geClickRippleWave 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.04s forwards;
+  will-change: transform, opacity;
+}
+
+.ge-click-leaf {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  filter: drop-shadow(0 2px 6px rgba(16, 185, 129, 0.45));
+  animation: geClickLeafBurst 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes geClickRippleWave {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.15);
+  }
+  70% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes geClickLeafBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35) rotate(var(--leaf-rot-start, 0deg));
+  }
+  18% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--leaf-dx, 24px)), calc(-50% + var(--leaf-dy, -24px))) scale(var(--leaf-scale, 1)) rotate(var(--leaf-rot-end, 120deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ge-click-fx-layer {
+    display: none !important;
+  }
+}
+
+
 

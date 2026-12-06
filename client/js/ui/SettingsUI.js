@@ -6,6 +6,7 @@
 
 import { settingsManager } from '../settings/SettingsManager.js';
 import { SoundFX } from './SoundFX.js';
+import { ClickEffect } from './ClickEffect.js';
 
 export class SettingsUI {
   /**
@@ -139,6 +140,20 @@ export class SettingsUI {
               <div class="setting-control">
                 <label class="toggle-switch" for="${prefixId}-toggle-card-zoom">
                   <input type="checkbox" id="${prefixId}-toggle-card-zoom" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Click Effect -->
+            <div class="setting-row">
+              <div class="setting-info">
+                <span class="setting-label">Hiệu Ứng Click Chuột (Click Ripple &amp; Leaves)</span>
+                <div class="setting-desc">Tạo gợn sóng xanh và lá cây tỏa ra khi chạm hoặc click chuột</div>
+              </div>
+              <div class="setting-control">
+                <label class="toggle-switch" for="${prefixId}-toggle-click-effect">
+                  <input type="checkbox" id="${prefixId}-toggle-click-effect" checked>
                   <span class="toggle-slider"></span>
                 </label>
               </div>
@@ -401,6 +416,14 @@ export class SettingsUI {
       });
     }
 
+    const toggleClickEffect = root.querySelector(`#${prefixId}-toggle-click-effect`);
+    if (toggleClickEffect) {
+      toggleClickEffect.addEventListener('change', (e) => {
+        settingsManager.setDisplaySetting('clickEffectEnabled', e.target.checked);
+        SettingsUI.applyDisplayAndGameplayPreferences();
+      });
+    }
+
     // --- Gameplay Toggles ---
     const toggleTurnAlert = root.querySelector(`#${prefixId}-toggle-turn-alert`);
     if (toggleTurnAlert) {
@@ -512,6 +535,9 @@ export class SettingsUI {
     const toggleCardZoom = root.querySelector(`#${prefixId}-toggle-card-zoom`);
     if (toggleCardZoom) toggleCardZoom.checked = Boolean(s.display.cardHoverZoom);
 
+    const toggleClickEffect = root.querySelector(`#${prefixId}-toggle-click-effect`);
+    if (toggleClickEffect) toggleClickEffect.checked = s.display.clickEffectEnabled !== false;
+
     // 3. Gameplay controls
     const toggleTurnAlert = root.querySelector(`#${prefixId}-toggle-turn-alert`);
     if (toggleTurnAlert) toggleTurnAlert.checked = Boolean(s.gameplay.turnAlertSound);
@@ -565,6 +591,9 @@ export class SettingsUI {
 
       // Áp dụng các tùy chọn đồ họa và trợ năng lên thẻ html ngay khi khởi tạo
       SettingsUI.applyDisplayAndGameplayPreferences();
+
+      // Kích hoạt hiệu ứng click chuột toàn cục (tôn trọng clickEffectEnabled & reducedMotion)
+      ClickEffect.init();
 
       // Đồng bộ biểu tượng âm thanh trên navbar nếu có
       const updateNavbarSoundIcon = () => {
@@ -700,6 +729,7 @@ export class SettingsUI {
       docEl.dataset.particles = String(Boolean(s.display.particlesEnabled));
       docEl.dataset.reducedMotion = String(Boolean(s.display.reducedMotion));
       docEl.dataset.cardHoverZoom = String(Boolean(s.display.cardHoverZoom));
+      docEl.dataset.clickEffect = String(s.display.clickEffectEnabled !== false);
     }
     if (s.gameplay) {
       docEl.dataset.colorblind = String(Boolean(s.gameplay.colorblindMode));
