@@ -22,7 +22,9 @@ export const DEFAULT_SETTINGS = Object.freeze({
   display: Object.freeze({
     particlesEnabled: true,
     reducedMotion: false,
-    cardHoverZoom: true
+    cardHoverZoom: true,
+    clickEffectEnabled: true,
+    customCursorEnabled: true
   }),
   gameplay: Object.freeze({
     turnAlertSound: true,
