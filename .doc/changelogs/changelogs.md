@@ -7,7 +7,9 @@ Tài liệu này ghi nhận tổng hợp các tính năng mới, cải tiến tr
 ---
 
 ## 🚀 [v1.8.0] - 2026-12-07
-### 🎨 Tinh Chỉnh Giao Diện, Chuyển Tab Mượt Mà & Tài Liệu Bảng Màu
+### 🎨 Chuyển Đổi Ngôn Ngữ (VI | EN), Hiệu Ứng Tương Tác & Tinh Chỉnh Giao Diện
+- **Chuyển đổi ngôn ngữ (VI | EN):** Hỗ trợ chuyển đổi trực tiếp giữa Tiếng Việt và Tiếng Anh ngay trên thanh điều hướng và trong mục Cài Đặt Hệ Thống, tự động lưu lựa chọn của người chơi.
+- **Hiệu ứng tương tác & con trỏ linh vật:** Bổ sung hiệu ứng gợn sóng xanh kèm lá cây tỏa ra khi click chuột và con trỏ chuột theo linh vật vườn đã chọn (có thể bật/tắt trong Cài Đặt).
 - **Tài liệu bảng màu chủ đề:** Bổ sung [`.doc/color_theme.md`](../color_theme.md) ghi chú đồng bộ toàn bộ hệ thống màu Deep Forest Botanical & Renaissance Gold.
 - **Chuyển tab Cẩm nang mượt mà:** Bổ sung thanh trượt định hướng và hiệu ứng trượt nội dung theo chiều chuyển tab trong Cẩm nang Luật Chơi 5 tab.
 - **Cố định kích thước hộp thoại Cài Đặt:** Giữ nguyên chiều rộng và chiều cao khung Cài Đặt khi chuyển qua lại giữa các tab.
