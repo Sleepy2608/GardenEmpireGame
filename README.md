@@ -304,7 +304,9 @@ node tests/test_in_game_chat_e2e.js
 ## 📜 Giấy Phép & Bản Quyền
 
 Dự án được xây dựng phục vụ mục đích học tập và nghiên cứu công nghệ game thời gian thực.
-**Tác giả:** [Nguyen Le Huy Tam (@Sleepy2608)](https://github.com/Sleepy2608)
+- **Cảm hứng lối chơi:** Lấy cảm hứng từ kiệt tác board game **Splendor** (Marc André).
+- **Tác quyền âm nhạc:** Nhạc nền thời kỳ Phục Hưng (*Willow and the Light*, *Angevin B*, *Suonatore di Liuto*, *Master of the Feast*, *The Curtain Rises*) sáng tác bởi **Kevin MacLeod** ([incompetech.com](https://incompetech.com)), cấp phép theo chuẩn quốc tế **Creative Commons: By Attribution 4.0 (CC-BY 4.0)**.
+- **Tác giả:** [Nguyen Le Huy Tam (@Sleepy2608)](https://github.com/Sleepy2608)
 
 ---
 

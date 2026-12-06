@@ -242,11 +242,6 @@ export class SettingsUI {
                 <div class="shortcut-item"><kbd>F11</kbd> <span>Toàn Màn Hình</span></div>
               </div>
             </div>
-
-            <!-- Music Attribution -->
-            <div class="settings-credits-card">
-              <strong>🎵 Tác Quyền Âm Nhạc:</strong> Nhạc nền Phục Hưng sáng tác bởi <strong>Kevin MacLeod</strong> (incompetech.com), cấp phép theo tiêu chuẩn quốc tế <strong>CC-BY 4.0</strong>.
-            </div>
           </div>
         </div>
 
