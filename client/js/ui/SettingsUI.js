@@ -6,6 +6,7 @@
 
 import { settingsManager } from '../settings/SettingsManager.js';
 import { SoundFX } from './SoundFX.js';
+import { AvatarCursor } from './AvatarCursor.js';
 
 export class SettingsUI {
   /**
@@ -139,6 +140,20 @@ export class SettingsUI {
               <div class="setting-control">
                 <label class="toggle-switch" for="${prefixId}-toggle-card-zoom">
                   <input type="checkbox" id="${prefixId}-toggle-card-zoom" checked>
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Custom Avatar Cursor -->
+            <div class="setting-row">
+              <div class="setting-info">
+                <span class="setting-label">Con Trỏ Linh Vật (Avatar Cursor)</span>
+                <div class="setting-desc">Đổi hình dạng con trỏ chuột phù hợp với linh vật vườn đã chọn</div>
+              </div>
+              <div class="setting-control">
+                <label class="toggle-switch" for="${prefixId}-toggle-custom-cursor">
+                  <input type="checkbox" id="${prefixId}-toggle-custom-cursor" checked>
                   <span class="toggle-slider"></span>
                 </label>
               </div>
@@ -401,6 +416,14 @@ export class SettingsUI {
       });
     }
 
+    const toggleCustomCursor = root.querySelector(`#${prefixId}-toggle-custom-cursor`);
+    if (toggleCustomCursor) {
+      toggleCustomCursor.addEventListener('change', (e) => {
+        settingsManager.setDisplaySetting('customCursorEnabled', e.target.checked);
+        SettingsUI.applyDisplayAndGameplayPreferences();
+      });
+    }
+
     // --- Gameplay Toggles ---
     const toggleTurnAlert = root.querySelector(`#${prefixId}-toggle-turn-alert`);
     if (toggleTurnAlert) {
@@ -512,6 +535,9 @@ export class SettingsUI {
     const toggleCardZoom = root.querySelector(`#${prefixId}-toggle-card-zoom`);
     if (toggleCardZoom) toggleCardZoom.checked = Boolean(s.display.cardHoverZoom);
 
+    const toggleCustomCursor = root.querySelector(`#${prefixId}-toggle-custom-cursor`);
+    if (toggleCustomCursor) toggleCustomCursor.checked = s.display.customCursorEnabled !== false;
+
     // 3. Gameplay controls
     const toggleTurnAlert = root.querySelector(`#${prefixId}-toggle-turn-alert`);
     if (toggleTurnAlert) toggleTurnAlert.checked = Boolean(s.gameplay.turnAlertSound);
@@ -565,6 +591,9 @@ export class SettingsUI {
 
       // Áp dụng các tùy chọn đồ họa và trợ năng lên thẻ html ngay khi khởi tạo
       SettingsUI.applyDisplayAndGameplayPreferences();
+
+      // Kích hoạt con trỏ linh vật theo avatar đã chọn
+      AvatarCursor.init();
 
       // Đồng bộ biểu tượng âm thanh trên navbar nếu có
       const updateNavbarSoundIcon = () => {
@@ -700,6 +729,8 @@ export class SettingsUI {
       docEl.dataset.particles = String(Boolean(s.display.particlesEnabled));
       docEl.dataset.reducedMotion = String(Boolean(s.display.reducedMotion));
       docEl.dataset.cardHoverZoom = String(Boolean(s.display.cardHoverZoom));
+      docEl.dataset.customCursor = String(s.display.customCursorEnabled !== false);
+      AvatarCursor.applyCursor();
     }
     if (s.gameplay) {
       docEl.dataset.colorblind = String(Boolean(s.gameplay.colorblindMode));

@@ -2,6 +2,7 @@ import { sessionGuard } from './utils/sessionGuard.js';
 import { navigateTo } from './utils/navigation.js';
 import { RulesUI } from './ui/RulesUI.js';
 import { SettingsUI } from './ui/SettingsUI.js';
+import { AvatarCursor } from './ui/AvatarCursor.js';
 
 document.addEventListener('DOMContentLoaded', () => {
   // 🚀 Pre-warm backend & Prefetch rooms: Đánh thức Render và nạp sẵn danh sách phòng vào bộ nhớ đệm (0ms tại Sảnh)
@@ -63,7 +64,9 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => {
       avatarButtons.forEach(b => b.classList.remove('selected'));
       btn.classList.add('selected');
-      selectedAvatarInput.value = btn.dataset.avatar;
+      const avatar = btn.dataset.avatar || '🌱';
+      selectedAvatarInput.value = avatar;
+      AvatarCursor.setAvatar(avatar);
     });
   });
 

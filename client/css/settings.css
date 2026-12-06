@@ -793,4 +793,34 @@
   border-color: #fbbf24 !important;
 }
 
+/* =============================================================================
+   13. AVATAR-MATCHED CUSTOM CURSOR
+   ============================================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+  html[data-custom-cursor="true"],
+  html[data-custom-cursor="true"] body {
+    cursor: var(--ge-avatar-cursor, auto);
+  }
+
+  html[data-custom-cursor="true"] a,
+  html[data-custom-cursor="true"] button:not(:disabled),
+  html[data-custom-cursor="true"] [role="button"],
+  html[data-custom-cursor="true"] .avatar-option,
+  html[data-custom-cursor="true"] .toggle-switch,
+  html[data-custom-cursor="true"] .plant-card,
+  html[data-custom-cursor="true"] .room-card {
+    cursor: var(--ge-avatar-cursor-pointer, pointer);
+  }
+
+  html[data-custom-cursor="true"] input[type="text"],
+  html[data-custom-cursor="true"] textarea {
+    cursor: text;
+  }
+
+  html[data-custom-cursor="true"] button:disabled {
+    cursor: not-allowed;
+  }
+}
+
 
