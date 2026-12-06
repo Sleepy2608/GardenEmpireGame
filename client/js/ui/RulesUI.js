@@ -4,6 +4,8 @@
  * Adheres strictly to design-taste-frontend: No AI-slop, no em-dashes, rich botanical data
  */
 
+import { i18n } from '../i18n/I18nManager.js';
+
 export class RulesUI {
   /**
    * Tạo chuỗi HTML hoàn chỉnh cho Cẩm Nang Luật Chơi
@@ -23,8 +25,8 @@ export class RulesUI {
           <div class="codex-title-wrap">
             <div class="codex-emblem" aria-hidden="true">📖</div>
             <div>
-              <h2 class="codex-heading">LUẬT CHƠI GARDEN EMPIRE</h2>
-              <p class="codex-subheading">Quy tắc cốt lõi, chiến thuật tài nguyên và cơ chế tranh danh tiếng</p>
+              <h2 class="codex-heading" data-i18n="rules.heading">LUẬT CHƠI GARDEN EMPIRE</h2>
+              <p class="codex-subheading" data-i18n="rules.subheading">Quy tắc cốt lõi, chiến thuật tài nguyên và cơ chế tranh danh tiếng</p>
             </div>
           </div>
           ${closeBtnHtml}
@@ -34,19 +36,19 @@ export class RulesUI {
         <nav class="codex-tabs-bar" role="tablist" aria-label="Danh mục luật chơi">
           <span class="codex-tab-indicator" aria-hidden="true"></span>
           <button type="button" class="codex-tab-btn active" role="tab" id="${prefixId}-tab-btn-overview" aria-selected="true" aria-controls="${prefixId}-panel-overview" data-tab="overview">
-            <span class="tab-icon">🌿</span> <span>Giới Thiệu</span>
+            <span class="tab-icon">🌿</span> <span data-i18n="rules.tabOverview">Giới Thiệu</span>
           </button>
           <button type="button" class="codex-tab-btn" role="tab" id="${prefixId}-tab-btn-energies" aria-selected="false" aria-controls="${prefixId}-panel-energies" data-tab="energies">
-            <span class="tab-icon">💎</span> <span>Năng Lượng</span>
+            <span class="tab-icon">💎</span> <span data-i18n="rules.tabEnergies">Năng Lượng</span>
           </button>
           <button type="button" class="codex-tab-btn" role="tab" id="${prefixId}-tab-btn-actions" aria-selected="false" aria-controls="${prefixId}-panel-actions" data-tab="actions">
-            <span class="tab-icon">⚡</span> <span>Hành Động</span>
+            <span class="tab-icon">⚡</span> <span data-i18n="rules.tabActions">Hành Động</span>
           </button>
           <button type="button" class="codex-tab-btn" role="tab" id="${prefixId}-tab-btn-tiers" aria-selected="false" aria-controls="${prefixId}-panel-tiers" data-tab="tiers">
-            <span class="tab-icon">🌳</span> <span>Chợ Cây</span>
+            <span class="tab-icon">🌳</span> <span data-i18n="rules.tabTiers">Chợ Cây</span>
           </button>
           <button type="button" class="codex-tab-btn" role="tab" id="${prefixId}-tab-btn-endgame" aria-selected="false" aria-controls="${prefixId}-panel-endgame" data-tab="endgame">
-            <span class="tab-icon">🏆</span> <span>Khách Quý</span>
+            <span class="tab-icon">🏆</span> <span data-i18n="rules.tabEndgame">Khách Quý</span>
           </button>
         </nav>
 
@@ -434,6 +436,10 @@ export class RulesUI {
         }
       });
     });
+
+    // Áp dụng ngôn ngữ hiện tại cho Rules Codex
+    i18n.applyTranslations(root);
+    i18n.addListener(() => i18n.applyTranslations(root));
 
     // Đồng bộ lại vị trí indicator khi modal được mở từ trạng thái ẩn
     root._syncRulesTabIndicator = () => {
