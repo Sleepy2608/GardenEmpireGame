@@ -31,8 +31,10 @@ Thumbs.db
 
 # own plan implemetation/docs files
 .plan/
+graphify-out/
 .graphify/
 .agents/
+AGENTS.md
 
 # Temporary scratch, test scripts and test subjects
 .scratch/
