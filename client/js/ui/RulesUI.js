@@ -32,6 +32,7 @@ export class RulesUI {
 
         <!-- Tab Bar -->
         <nav class="codex-tabs-bar" role="tablist" aria-label="Danh mục luật chơi">
+          <span class="codex-tab-indicator" aria-hidden="true"></span>
           <button type="button" class="codex-tab-btn active" role="tab" id="${prefixId}-tab-btn-overview" aria-selected="true" aria-controls="${prefixId}-panel-overview" data-tab="overview">
             <span class="tab-icon">🌿</span> <span>Giới Thiệu</span>
           </button>
@@ -351,43 +352,95 @@ export class RulesUI {
     const root = typeof container === 'string' ? document.querySelector(container) : container;
     if (!root) return;
 
-    const tabButtons = root.querySelectorAll('.codex-tab-btn');
-    const panels = root.querySelectorAll('.codex-panel');
+    const tabButtons = Array.from(root.querySelectorAll('.codex-tab-btn'));
+    const panels = Array.from(root.querySelectorAll('.codex-panel'));
+    const tabsBar = typeof root.querySelector === 'function' ? root.querySelector('.codex-tabs-bar') : null;
+    const indicator = tabsBar && typeof tabsBar.querySelector === 'function'
+      ? tabsBar.querySelector('.codex-tab-indicator')
+      : null;
 
-    tabButtons.forEach(btn => {
+    let currentIndex = Math.max(0, tabButtons.findIndex(b => b.classList.contains('active')));
+
+    const syncIndicator = (activeBtn, instant = false) => {
+      if (!tabsBar || !indicator || !activeBtn) return;
+      if (typeof activeBtn.offsetLeft !== 'number' || !activeBtn.offsetWidth) return;
+
+      tabsBar.classList.toggle('has-indicator', true);
+      if (instant) {
+        indicator.style.transition = 'none';
+      }
+      indicator.style.width = `${activeBtn.offsetWidth}px`;
+      indicator.style.transform = `translate3d(${activeBtn.offsetLeft}px, 0, 0)`;
+      indicator.style.opacity = '1';
+
+      if (instant) {
+        // Force reflow before restoring smooth spring transition
+        void indicator.offsetWidth;
+        indicator.style.transition = '';
+      }
+    };
+
+    if (tabButtons[currentIndex]) {
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => syncIndicator(tabButtons[currentIndex], true));
+      } else {
+        syncIndicator(tabButtons[currentIndex], true);
+      }
+    }
+
+    if (typeof window !== 'undefined' && tabsBar && indicator) {
+      window.addEventListener('resize', () => {
+        const activeBtn = tabButtons[currentIndex];
+        if (activeBtn) syncIndicator(activeBtn, true);
+      });
+    }
+
+    tabButtons.forEach((btn, idx) => {
       btn.addEventListener('click', () => {
         const targetTab = btn.dataset.tab;
+        const direction = idx > currentIndex ? 'right' : idx < currentIndex ? 'left' : 'none';
+        currentIndex = idx;
 
-        // Cập nhật trạng thái nút tab
+        // Cập nhật trạng thái nút tab và trượt indicator mượt mà
         tabButtons.forEach(b => {
           const isCurrent = b === btn;
           b.classList.toggle('active', isCurrent);
           b.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
         });
+        syncIndicator(btn, false);
 
-        // Chuyển panel nội dung
+        // Chuyển panel nội dung theo hướng trượt
         panels.forEach(p => {
           const isTarget = p.id.endsWith(`panel-${targetTab}`);
+          p.classList.toggle('slide-from-right', isTarget && direction === 'right');
+          p.classList.toggle('slide-from-left', isTarget && direction === 'left');
           p.classList.toggle('active', isTarget);
         });
       });
 
       // Hỗ trợ phím mũi tên trái / phải
       btn.addEventListener('keydown', (e) => {
-        let targetBtn = null;
+        let targetIdx = -1;
         if (e.key === 'ArrowRight') {
-          targetBtn = btn.nextElementSibling || tabButtons[0];
+          targetIdx = (idx + 1) % tabButtons.length;
         } else if (e.key === 'ArrowLeft') {
-          targetBtn = btn.previousElementSibling || tabButtons[tabButtons.length - 1];
+          targetIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
         }
 
-        if (targetBtn && targetBtn.classList.contains('codex-tab-btn')) {
+        if (targetIdx >= 0 && tabButtons[targetIdx]) {
           e.preventDefault();
-          targetBtn.focus();
-          targetBtn.click();
+          tabButtons[targetIdx].focus();
+          tabButtons[targetIdx].click();
         }
       });
     });
+
+    // Đồng bộ lại vị trí indicator khi modal được mở từ trạng thái ẩn
+    root._syncRulesTabIndicator = () => {
+      if (tabButtons[currentIndex]) {
+        syncIndicator(tabButtons[currentIndex], true);
+      }
+    };
   }
 
   /**
@@ -461,7 +514,11 @@ export class RulesUI {
       modal.classList.add('active');
       document.body.style.overflow = 'hidden';
 
-      // Focus vào nút tab đầu tiên để trợ năng
+      // Focus vào nút tab đầu tiên để trợ năng và đồng bộ indicator trượt
+      const dialog = modal.querySelector('.codex-modal-dialog');
+      if (dialog && typeof dialog._syncRulesTabIndicator === 'function') {
+        requestAnimationFrame(() => dialog._syncRulesTabIndicator());
+      }
       const firstTab = modal.querySelector('.codex-tab-btn.active') || modal.querySelector('.codex-tab-btn');
       if (firstTab) firstTab.focus();
     }

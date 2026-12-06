@@ -109,6 +109,7 @@
    ============================================================================= */
 
 .codex-tabs-bar {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   align-items: stretch;
@@ -119,7 +120,28 @@
   overflow: hidden;
 }
 
+.codex-tab-indicator {
+  position: absolute;
+  top: 0.65rem;
+  bottom: 0.65rem;
+  left: 0;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.25) 0%, rgba(5, 150, 105, 0.2) 100%);
+  border: 1px solid rgba(52, 211, 153, 0.6);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), width 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.codex-tabs-bar.has-indicator .codex-tab-indicator {
+  opacity: 1;
+}
+
 .codex-tab-btn {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -136,7 +158,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: transform var(--transition-fast), background 0.28s ease, border-color 0.28s ease, color 0.25s ease, box-shadow 0.28s ease;
 }
 
 .codex-tab-btn span:not(.tab-icon) {
@@ -162,6 +184,12 @@
   color: #6ee7b7;
   font-weight: 700;
   box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
+}
+
+.codex-tabs-bar.has-indicator .codex-tab-btn.active {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
 }
 
 .codex-tab-btn .tab-icon {
@@ -196,11 +224,19 @@
 
 .codex-panel {
   display: none;
-  animation: codexFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: codexFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .codex-panel.active {
   display: block;
+}
+
+.codex-panel.active.slide-from-right {
+  animation: codexSlideFromRight 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.codex-panel.active.slide-from-left {
+  animation: codexSlideFromLeft 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes codexFadeIn {
@@ -211,6 +247,39 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes codexSlideFromRight {
+  from {
+    opacity: 0;
+    transform: translate3d(18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes codexSlideFromLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-18px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .codex-tab-indicator {
+    transition: opacity 0.15s ease;
+  }
+  .codex-panel,
+  .codex-panel.active.slide-from-right,
+  .codex-panel.active.slide-from-left {
+    animation: none;
   }
 }
 
