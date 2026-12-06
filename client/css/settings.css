@@ -35,8 +35,9 @@
 }
 
 .settings-modal-dialog {
-  width: 100%;
+  width: min(660px, calc(100vw - 2rem));
   max-width: 660px;
+  height: min(610px, 88vh);
   max-height: 90vh;
   background: radial-gradient(ellipse at top, rgba(16, 44, 28, 0.94), rgba(6, 20, 12, 0.98));
   border: 1px solid rgba(52, 211, 153, 0.3);
@@ -204,7 +205,9 @@
 
 .settings-content-body {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  scrollbar-gutter: stable;
   padding: 1.25rem 1.5rem;
   scrollbar-width: thin;
   scrollbar-color: rgba(52, 211, 153, 0.3) rgba(7, 16, 11, 0.3);
@@ -702,6 +705,8 @@
 
 @media (max-width: 640px) {
   .settings-modal-dialog {
+    width: calc(100vw - 1.5rem);
+    height: min(640px, 92vh);
     max-height: 95vh;
     border-radius: 14px;
   }
