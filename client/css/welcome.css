@@ -111,14 +111,9 @@ body.welcome-body {
   opacity: 0.45;
 }
 
-/* Ambient Glow Blobs */
+/* Ambient Glow Blobs (suppressed per unslop quiet-chrome pass) */
 .ambient-glow {
-  position: fixed;
-  border-radius: 50%;
-  filter: blur(120px);
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.28;
+  display: none;
 }
 
 .ambient-glow-top {
