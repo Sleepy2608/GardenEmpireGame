@@ -788,10 +788,25 @@
 }
 
 /* Bot Strategy Hint assistance */
-[data-bot-hint="true"] .plant-card.affordable.tier-3-card,
 [data-bot-hint="true"] .plant-card.bot-recommended {
+  position: relative;
   box-shadow: 0 0 16px rgba(251, 191, 36, 0.75) !important;
   border-color: #fbbf24 !important;
+}
+
+[data-bot-hint="true"] .plant-card.bot-recommended::after {
+  content: 'BOT';
+  position: absolute;
+  top: -8px;
+  right: 6px;
+  padding: 1px 6px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #07100b;
+  background: #fbbf24;
+  border-radius: 6px;
+  pointer-events: none;
+  z-index: 4;
 }
 
 /* =============================================================================

@@ -108,11 +108,119 @@ export class PlantCardUI {
     return PlantCardUI.getTierImage(tier);
   }
 
-  static renderCard(card, player = null, onClick = null) {
+  static getMissingTokensCount(card, player) {
+    if (!player || !card) return Infinity;
+    const tokens = player.tokens || {};
+    const bonuses = player.bonuses || {};
+    let deficit = 0;
+
+    for (const [res, reqAmount] of Object.entries(card.cost || {})) {
+      const bonus = bonuses[res] || 0;
+      const need = Math.max(0, reqAmount - bonus);
+      const have = tokens[res] || 0;
+      if (have < need) {
+        deficit += (need - have);
+      }
+    }
+
+    const playerWild = tokens['WILD'] || 0;
+    return Math.max(0, deficit - playerWild);
+  }
+
+  static evaluateCardUtility(card, gameState, player) {
+    const prestige = Number(card.prestigePoints || 0);
+    const tier = Number(card.tier || 1);
+    const currentPrestige = Number(player?.prestigePoints || 0);
+
+    let score = prestige * 12 + (tier === 2 ? 6 : tier === 3 ? 5 : 4);
+
+    // Prioritize cards that reach or exceed the 15-point endgame threshold
+    if (currentPrestige < 15 && currentPrestige + prestige >= 15) {
+      score += 50;
+    }
+
+    // Bonus for advancing or completing a visible Royal Visitor requirement
+    const bonusRes = card.bonusResource;
+    const visitors = gameState?.visibleVisitors || [];
+    if (bonusRes && visitors.length > 0) {
+      const bonuses = player?.bonuses || {};
+      for (const visitor of visitors) {
+        const reqs = visitor.requirements || visitor.cost || {};
+        const reqForBonus = reqs[bonusRes] || 0;
+        const haveForBonus = bonuses[bonusRes] || 0;
+        if (reqForBonus > haveForBonus) {
+          let remainingAfter = 0;
+          for (const [r, amt] of Object.entries(reqs)) {
+            const nextHave = (bonuses[r] || 0) + (r === bonusRes ? 1 : 0);
+            remainingAfter += Math.max(0, amt - nextHave);
+          }
+          score += remainingAfter === 0 ? 30 : 12;
+        }
+      }
+    }
+
+    // Slight preference for lower net token cost when utilities tie
+    const bonuses = player?.bonuses || {};
+    let netCost = 0;
+    for (const [res, amt] of Object.entries(card.cost || {})) {
+      netCost += Math.max(0, amt - (bonuses[res] || 0));
+    }
+    score -= netCost * 0.4;
+
+    return score;
+  }
+
+  static getRecommendedCardId(gameState, player) {
+    if (!gameState || !player || gameState.isGameOver) return null;
+
+    const allCards = [
+      ...(gameState.visibleTier3Cards || []),
+      ...(gameState.visibleTier2Cards || []),
+      ...(gameState.visibleTier1Cards || [])
+    ].filter(c => c && c.id);
+
+    if (allCards.length === 0) return null;
+
+    // 1. Prefer best affordable card that can be purchased right now
+    let bestAffordable = null;
+    let bestAffordableScore = -Infinity;
+    for (const card of allCards) {
+      if (PlantCardUI.isCardAffordable(card, player)) {
+        const score = PlantCardUI.evaluateCardUtility(card, gameState, player);
+        if (score > bestAffordableScore) {
+          bestAffordableScore = score;
+          bestAffordable = card;
+        }
+      }
+    }
+    if (bestAffordable) return bestAffordable.id;
+
+    // 2. Otherwise recommend the highest value-to-distance target card
+    let bestTarget = null;
+    let bestTargetScore = -Infinity;
+    for (const card of allCards) {
+      const missing = PlantCardUI.getMissingTokensCount(card, player);
+      const utility = PlantCardUI.evaluateCardUtility(card, gameState, player);
+      const ratio = utility / (missing + 0.6);
+      if (ratio > bestTargetScore) {
+        bestTargetScore = ratio;
+        bestTarget = card;
+      }
+    }
+
+    return bestTarget ? bestTarget.id : null;
+  }
+
+  static renderCard(card, player = null, onClick = null, options = {}) {
     const cardEl = document.createElement('div');
     const tier = card.tier || 1;
     cardEl.className = `plant-card tier-${tier}`;
     cardEl.dataset.cardId = card.id;
+
+    if (options && options.isRecommended) {
+      cardEl.classList.add('bot-recommended');
+      cardEl.dataset.botRecommended = 'true';
+    }
 
     const affordable = PlantCardUI.isCardAffordable(card, player);
     if (affordable) {
@@ -158,6 +266,7 @@ export class PlantCardUI {
 
   static renderMarket(container, gameState, player, onCardClick, onDeckClick = null) {
     container.innerHTML = '';
+    const recommendedCardId = PlantCardUI.getRecommendedCardId(gameState, player);
     
     // Render Tier 3 -> Tier 2 -> Tier 1
     const tiers = [
@@ -186,7 +295,8 @@ export class PlantCardUI {
 
       // Visible cards
       cards.forEach(card => {
-        tierRow.appendChild(PlantCardUI.renderCard(card, player, onCardClick));
+        const isRecommended = Boolean(recommendedCardId && card.id === recommendedCardId);
+        tierRow.appendChild(PlantCardUI.renderCard(card, player, onCardClick, { isRecommended }));
       });
 
       // Fill empty slots if less than 4 cards
