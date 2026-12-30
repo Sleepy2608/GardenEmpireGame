@@ -54,7 +54,7 @@ export class VisitorUI {
         const resMeta = ResourceUI.getResourceMeta(res);
         return `
           <span class="req-chip badge-${resMeta.class}" title="Cần ${count} Cây ${resMeta.name}">
-            ${resMeta.icon} ${count}
+            ${resMeta.icon}<span class="cb-resource-badge" aria-hidden="true">${resMeta.code}</span> ${count}
           </span>
         `;
       }).join('');
@@ -139,6 +139,7 @@ export class VisitorUI {
       return `
         <div class="req-popup-chip badge-${resMeta.class}">
           <div class="req-popup-chip-icon">${iconImg}</div>
+          <span class="cb-resource-badge" aria-hidden="true">${resMeta.code}</span>
           <span class="req-popup-chip-count">×${count}</span>
           <span class="req-popup-chip-name">${resMeta.name}</span>
         </div>

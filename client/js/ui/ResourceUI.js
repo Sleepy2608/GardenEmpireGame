@@ -6,17 +6,21 @@ export class ResourceUI {
 
   static getResourceMeta(type) {
     const meta = {
-      'EARTH': { icon: '🟫', name: 'Đất', class: 'dirt', img: 'assets/images/resources/dirt.png' },
-      'DIRT': { icon: '🟫', name: 'Đất', class: 'dirt', img: 'assets/images/resources/dirt.png' },
-      'WATER': { icon: '💧', name: 'Nước', class: 'water', img: 'assets/images/resources/water.png' },
-      'SUNLIGHT': { icon: '☀️', name: 'Ánh Sáng', class: 'sunlight', img: 'assets/images/resources/sunlight.png' },
-      'SEED': { icon: '🌰', name: 'Hạt Giống', class: 'seed', img: 'assets/images/resources/seed.png' },
-      'NUTRIENTS': { icon: '🧪', name: 'Chất Dinh Dưỡng', class: 'nutrients', img: 'assets/images/resources/nutrient.png' },
-      'NUTRIENT': { icon: '🧪', name: 'Chất Dinh Dưỡng', class: 'nutrients', img: 'assets/images/resources/nutrient.png' },
-      'WILD': { icon: '🌾', name: 'Phân Bón', class: 'wild', img: 'assets/images/resources/fertilizer.png' },
-      'FERTILIZER': { icon: '🌾', name: 'Phân Bón', class: 'wild', img: 'assets/images/resources/fertilizer.png' }
+      'EARTH': { icon: '🟫', name: 'Đất', class: 'dirt', code: 'DT', img: 'assets/images/resources/dirt.png' },
+      'DIRT': { icon: '🟫', name: 'Đất', class: 'dirt', code: 'DT', img: 'assets/images/resources/dirt.png' },
+      'WATER': { icon: '💧', name: 'Nước', class: 'water', code: 'WA', img: 'assets/images/resources/water.png' },
+      'SUNLIGHT': { icon: '☀️', name: 'Ánh Sáng', class: 'sunlight', code: 'SU', img: 'assets/images/resources/sunlight.png' },
+      'SEED': { icon: '🌰', name: 'Hạt Giống', class: 'seed', code: 'SD', img: 'assets/images/resources/seed.png' },
+      'NUTRIENTS': { icon: '🧪', name: 'Chất Dinh Dưỡng', class: 'nutrients', code: 'NU', img: 'assets/images/resources/nutrient.png' },
+      'NUTRIENT': { icon: '🧪', name: 'Chất Dinh Dưỡng', class: 'nutrients', code: 'NU', img: 'assets/images/resources/nutrient.png' },
+      'WILD': { icon: '🌾', name: 'Phân Bón', class: 'wild', code: 'WL', img: 'assets/images/resources/fertilizer.png' },
+      'FERTILIZER': { icon: '🌾', name: 'Phân Bón', class: 'wild', code: 'WL', img: 'assets/images/resources/fertilizer.png' }
     };
-    return meta[type] || { icon: '🌿', name: type, class: 'nutrients' };
+    return meta[type] || { icon: '🌿', name: type, class: 'nutrients', code: '?' };
+  }
+
+  static getResourceCode(type) {
+    return ResourceUI.getResourceMeta(type).code;
   }
 
   static renderTokenOrb(type, count = 0, isClickable = false, onClick = null) {
@@ -32,6 +36,7 @@ export class ResourceUI {
     tokenCard.innerHTML = `
       <div class="token-orb badge-${meta.class}">
         ${iconContent}
+        <span class="cb-resource-badge" aria-hidden="true">${meta.code}</span>
       </div>
       <div class="token-count-badge">${count}</div>
       <div class="token-name-label">${meta.name}</div>

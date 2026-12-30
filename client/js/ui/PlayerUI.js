@@ -64,12 +64,12 @@ export class PlayerUI {
         const meta = ResourceUI.getResourceMeta(type);
 
         const slot = document.createElement('div');
-        slot.className = 'inventory-token-slot';
+        slot.className = `inventory-token-slot badge-${meta.class}`;
         const iconDisplay = meta.img
           ? `<img src="${meta.img}" alt="${meta.name}" class="token-mini-icon" onerror="this.replaceWith(document.createTextNode('${meta.icon}'))" />`
           : meta.icon;
         slot.innerHTML = `
-          <span>${iconDisplay} ${meta.name}</span>
+          <span>${iconDisplay}<span class="cb-resource-badge" aria-hidden="true">${meta.code}</span> ${meta.name}</span>
           <strong>${count}</strong>
         `;
         tokensGrid.appendChild(slot);
@@ -102,7 +102,7 @@ export class PlayerUI {
           ? `<img src="${meta.img}" alt="${meta.name}" class="token-mini-icon" onerror="this.replaceWith(document.createTextNode('${meta.icon}'))" />`
           : meta.icon;
         slot.innerHTML = `
-          <span>${bonusIconDisplay}</span>
+          <span>${bonusIconDisplay}<span class="cb-resource-badge" aria-hidden="true">${meta.code}</span></span>
           <span>+${count}</span>
         `;
         bonusesGrid.appendChild(slot);
@@ -162,7 +162,7 @@ export class PlayerUI {
         const cnt = (bonuses[res] || 0) + (res === 'DIRT' ? (bonuses['EARTH'] || 0) : 0);
         const meta = ResourceUI.getResourceMeta(res);
         const isDim = cnt === 0;
-        return `<div class="mini-bonus-pill badge-${meta.class} ${isDim ? 'bonus-empty' : ''}" title="${meta.name} (Vĩnh viễn): +${cnt}">${cnt}</div>`;
+        return `<div class="mini-bonus-pill badge-${meta.class} ${isDim ? 'bonus-empty' : ''}" title="${meta.name} (Vĩnh viễn): +${cnt}"><span class="cb-resource-badge" aria-hidden="true">${meta.code}</span>${cnt}</div>`;
       }).join('');
 
     // Section 3: Bank tokens currently held in hand (6 resources)
@@ -170,7 +170,7 @@ export class PlayerUI {
       const cnt = (oppTokens[res] || 0) + (res === 'DIRT' ? (oppTokens['EARTH'] || 0) : (res === 'WILD' ? (oppTokens['FERTILIZER'] || 0) : 0));
       const meta = ResourceUI.getResourceMeta(res);
       const isDim = cnt === 0;
-      return `<div class="mini-token-chip badge-${meta.class} ${isDim ? 'chip-empty' : ''}" title="${meta.name} (Cầm tay): ${cnt} viên">${cnt}</div>`;
+      return `<div class="mini-token-chip badge-${meta.class} ${isDim ? 'chip-empty' : ''}" title="${meta.name} (Cầm tay): ${cnt} viên"><span class="cb-resource-badge" aria-hidden="true">${meta.code}</span>${cnt}</div>`;
     }).join('');
 
     // Section 5: Claimed Visitors badges

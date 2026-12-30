@@ -53,6 +53,21 @@ export class PlantCardUI {
     return icons[resourceKey] || '🌿';
   }
 
+  static getResourceCode(resourceKey) {
+    const codes = {
+      'EARTH': 'DT',
+      'DIRT': 'DT',
+      'WATER': 'WA',
+      'SUNLIGHT': 'SU',
+      'SEED': 'SD',
+      'NUTRIENTS': 'NU',
+      'NUTRIENT': 'NU',
+      'WILD': 'WL',
+      'FERTILIZER': 'WL'
+    };
+    return codes[resourceKey] || '?';
+  }
+
   // Danh mục các thẻ đã có ảnh chụp thực tế theo mã thẻ chuẩn CardCatalog.java (Full 90 thẻ: 40 Tier 1 + 30 Tier 2 + 20 Tier 3)
   static TIER_1_CARD_IDS = new Set([
     't1_e1', 't1_e2', 't1_e3', 't1_e4', 't1_e5', 't1_e6', 't1_e7', 't1_e8',
@@ -125,11 +140,12 @@ export class PlantCardUI {
     const costHtml = Object.entries(card.cost || {})
       .map(([res, amount]) => `
         <span class="cost-chip badge-${res.toLowerCase()}" title="${amount} ${res}">
-          ${PlantCardUI.getResourceIcon(res)} ${amount}
+          ${PlantCardUI.getResourceIcon(res)}<span class="cb-resource-badge" aria-hidden="true">${PlantCardUI.getResourceCode(res)}</span> ${amount}
         </span>
       `).join('');
 
     const bonusIcon = PlantCardUI.getResourceIcon(card.bonusResource);
+    const bonusCode = PlantCardUI.getResourceCode(card.bonusResource);
     const bonusName = PlantCardUI.getResourceNameVi(card.bonusResource);
     const cardImg = PlantCardUI.getCardImage(card);
 
@@ -137,7 +153,7 @@ export class PlantCardUI {
       <div class="card-header-bar">
         <span class="card-prestige-badge">${card.prestigePoints > 0 ? `★ ${card.prestigePoints}` : ''}</span>
         <div class="card-bonus-gem badge-${card.bonusResource?.toLowerCase()}" title="Giảm giá vĩnh viễn: ${card.bonusResource}">
-          ${bonusIcon}
+          ${bonusIcon}<span class="cb-resource-badge" aria-hidden="true">${bonusCode}</span>
         </div>
       </div>
       <div class="card-body-meta">
