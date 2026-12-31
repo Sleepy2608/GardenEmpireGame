@@ -780,11 +780,122 @@
 }
 
 /* Colorblind Mode accessibility */
-[data-colorblind="true"] .token-orb,
+.cb-resource-badge {
+  display: none;
+}
+
+[data-colorblind="true"] .cb-resource-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 3px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(7, 16, 11, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  color: #f8fafc;
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+  font-size: 0.6rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+  pointer-events: none;
+}
+
+[data-colorblind="true"] .token-orb {
+  position: relative;
+  letter-spacing: 0.04em;
+  font-weight: 800;
+}
+
+[data-colorblind="true"] .token-orb .cb-resource-badge {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-left: 0;
+  padding: 1px 5px;
+  font-size: 0.64rem;
+  z-index: 3;
+}
+
+[data-colorblind="true"] .card-bonus-gem {
+  position: relative;
+  width: auto;
+  min-width: 28px;
+  padding: 2px 5px;
+  gap: 2px;
+}
+
+[data-colorblind="true"] .card-bonus-gem .cb-resource-badge,
+[data-colorblind="true"] .cost-chip .cb-resource-badge,
+[data-colorblind="true"] .req-chip .cb-resource-badge {
+  font-size: 0.56rem;
+  padding: 1px 3px;
+}
+
+[data-colorblind="true"] .mini-bonus-pill,
+[data-colorblind="true"] .mini-token-chip {
+  width: auto;
+  min-width: 28px;
+  padding: 1px 4px;
+  gap: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+[data-colorblind="true"] .mini-bonus-pill .cb-resource-badge,
+[data-colorblind="true"] .mini-token-chip .cb-resource-badge {
+  margin-left: 0;
+  font-size: 0.52rem;
+  padding: 0 2px;
+}
+
 [data-colorblind="true"] .energy-gem,
 [data-colorblind="true"] .inventory-token-slot {
   letter-spacing: 0.04em;
   font-weight: 800;
+}
+
+/* Distinct non-color border styles per resource in Colorblind Mode */
+[data-colorblind="true"] .badge-dirt,
+[data-colorblind="true"] .badge-earth {
+  border-style: solid !important;
+  border-width: 2px !important;
+}
+
+[data-colorblind="true"] .badge-water {
+  border-style: dashed !important;
+  border-width: 2px !important;
+}
+
+[data-colorblind="true"] .badge-sunlight {
+  border-style: double !important;
+  border-width: 3px !important;
+}
+
+[data-colorblind="true"] .badge-seed {
+  border-style: dotted !important;
+  border-width: 2px !important;
+}
+
+[data-colorblind="true"] .badge-nutrients,
+[data-colorblind="true"] .badge-nutrient {
+  border-style: solid !important;
+  border-width: 2px !important;
+  outline: 1px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 1px;
+}
+
+[data-colorblind="true"] .badge-wild,
+[data-colorblind="true"] .badge-fertilizer {
+  border-style: double !important;
+  border-width: 3px !important;
+  outline: 1px dashed rgba(251, 191, 36, 0.8);
+  outline-offset: 1px;
 }
 
 /* Bot Strategy Hint assistance */
